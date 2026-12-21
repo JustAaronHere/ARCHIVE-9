@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive-9</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">Archive-9</div>
+    <nav id="nav"></nav>
+    <div id="cats"></div>
+    <div id="tags"></div>
+    <a class="exportall" href="/api/export" download>Export everything</a>
+  </aside>
+  <main>
+    <header class="bar">
+      <button class="ghost menu" id="menu">Menu</button>
+      <div class="search"><input id="q" type="search" placeholder="Search titles, content, tags" autocomplete="off"><kbd>/</kbd></div>
+      <select id="kind"><option value="">All types</option><option>note</option><option>snippet</option><option>link</option><option>reference</option><option>document</option></select>
+      <button class="primary" id="new">New record</button>
+    </header>
+    <div class="body" id="body"><section id="view"></section><aside class="preview" id="preview" hidden></aside></div>
+  </main>
+</div>
+<dialog id="editor">
+  <form id="form">
+    <h2 id="etitle">New record</h2>
+    <label>Title<input name="title" required maxlength="300"></label>
+    <div class="row">
+      <label>Type<select name="kind"><option>note</option><option>snippet</option><option>link</option><option>reference</option><option>document</option></select></label>
+      <label>Category<input name="category" list="catlist" maxlength="80"></label>
+    </div>
+    <label>Tags<input name="tags" placeholder="comma, separated"></label>
+    <label>Link<input name="url" type="url" placeholder="https://"></label>
+    <label>Content<textarea name="content" rows="10"></textarea></label>
+    <p class="err" id="err"></p>
+    <div class="actions"><button type="button" class="ghost" id="cancel">Cancel</button><button class="primary">Save record</button></div>
+    <datalist id="catlist"></datalist>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
