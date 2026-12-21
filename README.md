@@ -41,10 +41,6 @@ data/            your database (git-ignored)
 | GET | `/api/export[?filters]` | Markdown export of a collection |
 | GET | `/api/export/<id>` | Markdown export of one record |
 
-## Ideas for later
-
-SQLite FTS5 ranking, Markdown rendering in the preview, Markdown import, file attachments, backup button.
-
 ## License
 
 MIT
